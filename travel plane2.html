@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Itinerary</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #c3ecf8, #f6f7d7);
+            color: #333;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f4a80;
+            text-shadow: 1px 1px 2px #ccc;
+        }
+
+        ol {
+            counter-reset: day-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        ol > li {
+            background: #ffffff;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        ol > li::before {
+            counter-increment: day-counter;
+            content: "Day " counter(day-counter);
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: #1b4d89;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        ul {
+            list-style-type: square;
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        ul li {
+            margin: 8px 0;
+            padding: 5px 10px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #1b4d89;
+            border-radius: 6px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        ul li:hover {
+            background-color: #d7ecff;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <h1>My 3-Day Travel Plan</h1>
+
+    <ol>
+        <li>
+            <ul>
+                <li>Marina Beach</li>
+                <li>Fort Museum</li>
+                <li>Kapaleeshwarar Temple</li>
+            </ul>
+        </li>
+
+        <li>
+            <ul>
+                <li>Mahabalipuram</li>
+                <li>Crocodile Park</li>
+                <li>Shore Temple</li>
+            </ul>
+        </li>
+
+        <li>
+            <ul>
+                <li>Vandalur Zoo</li>
+                <li>Guindy National Park</li>
+                <li>Santhome Cathedral</li>
+            </ul>
+        </li>
+    </ol>
+
+</body>
+</html>

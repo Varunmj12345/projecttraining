@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Varun M J — Skills & Certificates</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {font-family: 'Inter', sans-serif; background: #f9fafb; color: #0b1220; margin: 0; padding: 0;}
+    .container {max-width: 1100px; margin: 20px auto; padding: 16px;}
+    header {display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;}
+    .brand {display: flex; align-items: center; gap: 10px;}
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: #1d4ed8; color: white;
+      display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;
+    }
+    nav a {margin-left: 12px; color: #1d4ed8; text-decoration: none; font-weight: 500;}
+    nav a:hover {text-decoration: underline;}
+    .grid-2 {display: grid; grid-template-columns: 2fr 1fr; gap: 16px;}
+    .card {
+      background: white; padding: 16px; border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    h2, h3 {color: #1e293b;}
+    .skills {display: flex; flex-wrap: wrap; gap: 8px;}
+    .skill {
+      background: #e0e7ff; color: #1e3a8a; padding: 6px 10px;
+      border-radius: 6px; font-size: 14px;
+    }
+    .cert-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .cert {
+      display: flex; gap: 10px; align-items: center; background: #f1f5f9;
+      padding: 10px; border-radius: 8px; transition: transform 0.2s ease;
+    }
+    .cert:hover {transform: scale(1.02);}
+    .cert img {
+      width: 90px; height: 90px; border-radius: 8px; object-fit: cover; border: 2px solid #e2e8f0;
+    }
+    footer {
+      text-align: center; margin-top: 20px; padding: 10px; color: #475569; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="avatar">V</div>
+      <div>
+        <div style="font-weight:800">Varun M J</div>
+        <div style="font-size:13px;color:#475569">
+          Phone: +91-9148952026 • Email: <a href="mailto:varunmj2468@gmail.com">varunmj2468@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="About1.html">About</a>
+      <a href="Projects.html">Projects</a>
+      <a href="Skills.html">Skills & Certificates</a>
+      <a href="contact1.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="grid-2">
+    <main>
+      <!-- 🧠 Technical Skills Section -->
+      <section id="skills" class="card">
+        <h2>Technical Skills</h2>
+        <div class="skills" style="margin-top:8px">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">React</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">Python</div>
+          <div class="skill">TensorFlow</div>
+          <div class="skill">Git</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Hackathons & Hours</h4>
+          <div style="color:#475569;font-size:13px">
+            Hackathons attended: <strong>3</strong><br/>
+            Typical hackathon contribution: ~24–72 hours each
+          </div>
+        </div>
+      </section>
+
+      <!-- 🏆 Certificates Section -->
+      <section id="certs" class="card" style="margin-top:12px">
+        <h2>Certificates & Workshops</h2>
+        <div class="cert-grid">
+
+          <!-- Certificate 1 -->
+          <div id="cert1" class="cert">
+            <img src="c:\Users\srini\OneDrive\Pictures\Camera Roll\WhatsApp Image 2025-10-15 at 11.53.01_601c8491.jpg" alt="Python and AI ML Certificate" />
+            <div>
+              <strong>Python, AI & Machine Learning</strong>
+              <div style="color:#475569;font-size:13px">
+                Issued by City Engineering College — 2025<br/>
+                Core AI & ML fundamentals, Python-based data processing.
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate 2 -->
+          <div id="cert2" class="cert">
+            <img src="c:\Users\srini\OneDrive\Pictures\Camera Roll\WhatsApp Image 2025-10-15 at 11.59.41_07040344.jpg" alt="C Language Certificate" />
+            <div>
+              <strong>C Programming</strong>
+              <div style="color:#475569;font-size:13px">
+                Issued by CodeAcademy — 2024<br/>
+                Hands-on C language fundamentals, algorithms, and data structures.
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate 3 -->
+          <div id="cert3" class="cert">
+            <img src="c:\Users\srini\OneDrive\Pictures\Camera Roll\WhatsApp Image 2025-10-15 at 12.08.05_d66ae94b.jpg" alt="Full Stack Certificate" />
+            <div>
+              <strong>Full Stack Web Development</strong>
+              <div style="color:#475569;font-size:13px">
+                Issued by Coursera — 2024<br/>
+                React, Node.js, Express, and MongoDB full-stack integration.
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificate 4 -->
+          <div class="cert">
+            <img src="images/cert4.jpg" alt="Workshop Certificate" />
+            <div>
+              <strong>Workshop: Intro to Web Development</strong>
+              <div style="color:#475569;font-size:13px">
+                City Engineering College — 2024<br/>
+                Conducted 2-hour workshop introducing HTML, CSS, and JavaScript.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 🎥 Videos Section -->
+      <section id="videos" class="card" style="margin-top:12px">
+        <h2>Videos Conducted in College</h2>
+        <p style="color:#475569">Workshop recordings, demo sessions, and talks delivered in college.</p>
+        <ul style="color:#475569;font-size:13px;list-style:circle;margin-left:20px">
+          <li><a href="#">Workshop: Intro to Web Dev (Video)</a></li>
+          <li><a href="#">Demo: Full Stack Project Showcase (Video)</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <aside>
+      <section class="card">
+        <h3>Quick Info</h3>
+        <div style="color:#475569;font-size:13px;margin-top:8px">
+          Location: Muddenahalli, Kadur, Chikkamagaluru<br/>
+          College / Institution: City Engineering College<br/>
+          Year: 3rd Year, 5th Semester
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    Built with ❤️ — GitHub: <a href="https://github.com/varunmj12345" target="_blank">varunmj12345</a>
+  </footer>
+</div>
+</body>
+</html>

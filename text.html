@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VARUN — Moving Image Text + Music Loop</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --gap: 24px;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color: white;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .wrap {
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero {
+      width: 100%;
+      height: 45vh;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee {
+      display: inline-block;
+      animation: moveText 15s linear infinite;
+    }
+
+    @keyframes moveText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    svg {
+      width: 1000px;
+      height: 300px;
+      display: block;
+      transition: all 0.6s ease-in-out;
+    }
+
+    text {
+      font-weight: 900;
+      font-family: 'Poppins', 'Montserrat', 'Segoe UI', Arial;
+      font-size: 220px;
+      letter-spacing: -10px;
+      transition: transform 0.6s ease, font-size 0.6s ease;
+    }
+
+    .hint {
+      margin-top: var(--gap);
+      font-size: 14px;
+      color: #9aa7c7;
+    }
+
+    audio {
+      display: none;
+    }
+
+    /* Overlay for click to start */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 36, 0.95);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 0.6s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px) {
+      text { font-size: 140px; letter-spacing: -4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="startOverlay">🎵 Tap Anywhere to Start</div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="marquee" id="movingText">
+        <svg id="varunText" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet"
+             xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VARUN text filled with image">
+          <defs>
+            <pattern id="bgImage" patternUnits="objectBoundingBox" width="1" height="1">
+              <image href="https://jooinn.com/images/nature-338.jpg"
+                     x="0" y="0" width="1000" height="300" preserveAspectRatio="xMidYMid slice" />
+            </pattern>
+          </defs>
+
+          <!-- Text filled with image -->
+          <text id="textMain" x="50%" y="62%" text-anchor="middle" dominant-baseline="middle"
+                fill="url(#bgImage)">
+            VARUN
+          </text>
+
+          <!-- Outline for visibility -->
+          <text x="50%" y="62%" text-anchor="middle" dominant-baseline="middle"
+                fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="6" stroke-linejoin="round">
+            VARUN
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hint">
+      🎶 Every loop = new song + bigger text
+    </div>
+
+    <audio id="musicPlayer"></audio>
+  </div>
+
+  <script>
+    const Music = document.getElementById('Music');
+    const marquee = document.getElementById('movingText');
+    const textMain = document.getElementById('textMain');
+    const overlay = document.getElementById('startOverlay');
+
+    // ✅ Playlist (real MP3 links)
+    const songs = [
+       "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    ];
+
+    let currentSong = 0;
+    let baseSize = 220;
+    let started = false;
+
+    function playSong() {
+      musicPlayer.src = songs[currentSong];
+      musicPlayer.play().catch(err => console.warn("Playback blocked:", err));
+    }
+
+    // 🎧 Start everything on user click
+    overlay.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      if (!started) {
+        started = true;
+        playSong();
+      }
+    });
+
+    // 🔁 When text animation loops — next song + bigger text
+    marquee.addEventListener("animationiteration", () => {
+      if (!started) return;
+      currentSong = (currentSong + 1) % songs.length;
+      playSong();
+
+      // Increase font size smoothly
+      baseSize += 20;
+      if (baseSize > 400) baseSize = 220;
+
+      textMain.style.fontSize = baseSize + "px";
+      textMain.style.transform = "scale(1.1)";
+      setTimeout(() => {
+        textMain.style.transform = "scale(1)";
+      }, 600);
+    });
+  </script>
+</body>
+</html>
